@@ -1,0 +1,217 @@
+:root{
+    --bg:#ffffff;
+    --text:#111;
+    --accent:#00adb5;
+    --card:#f4f4f4;
+}
+
+body.dark{
+    --bg:#0f172a;
+    --text:#e2e8f0;
+    --card:#1e293b;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:0.3s;
+}
+
+header{
+    padding:20px 50px;
+    position:sticky;
+    top:0;
+    background:var(--bg);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+a, a:visited, a:hover, a:active {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+.nav-links{
+    display:flex;
+    gap:20px;
+    list-style:none;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--text);
+}
+
+#themeToggle{
+    border:none;
+    background:none;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.hero{
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background: transparent;
+}
+
+.hero span{
+    color:var(--accent);
+}
+
+.btn{
+    margin-top:20px;
+    padding:10px 20px;
+    background:var(--accent);
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.section{
+    padding:70px 50px;
+    text-align:center;
+}
+
+.gray{
+    background:var(--card);
+}
+
+.skills-grid{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:20px;
+}
+
+.skills-grid div{
+    background:var(--accent);
+    color:white;
+    padding:15px;
+    border-radius:5px;
+}
+
+.projects{
+    margin-top:30px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card{
+    background:var(--card);
+    padding:25px;
+    width:260px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(60px);
+    transition:0.6s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:none;
+}
+
+footer{
+    padding:20px;
+    text-align:center;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#particles-js {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; 
+  background: var(--bg); 
+}
+/* =========================================
+   MOBILE RESPONSIVENESS (Max Width: 768px)
+   ========================================= */
+@media (max-width: 768px) {
+    
+    /* 1. Navigation: Stack the logo and the links */
+    nav {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px 0 0 0;
+        gap: 15px;
+    }
+
+    /* 2. Hero Section: Scale down massive text so it doesn't overflow */
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero h2 {
+        font-size: 1.2rem;
+    }
+
+    /* 3. Skills Grid: Force a 2-column layout instead of squishing them */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 0 15px;
+    }
+
+    /* 4. Projects: Stack cards vertically and give them breathing room */
+    .projects {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .projects a {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .card {
+        width: 90%; /* Keeps the card from touching screen edges */
+        margin: 0 auto;
+    }
+
+    /* 5. General Section Padding: Prevent text from touching the sides */
+    .section {
+        padding: 40px 20px;
+    }
+}
